@@ -6,6 +6,7 @@
   <meta name="description" content="Contact North Star Bakery to place a pre-order, ask a question, or plan an event. Find our hours and location.">
   <title>Contact | North Star Bakery</title>
   <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
 </head>
 <body>
   <header>
@@ -26,43 +27,55 @@
 
     <section class="wide">
       <h2>Inquiry and Pre-Order Request</h2>
+      <div id="form-status" class="form-status" role="status" tabindex="-1" hidden></div>
       <form action="#" method="post">
         <fieldset>
           <legend>Your Request Details</legend>
 
           <p>
             <label for="name">Full name (required)</label><br>
-            <input type="text" id="name" name="name" required minlength="2" maxlength="80" autocomplete="name">
+            <input type="text" id="name" aria-describedby="name-error" name="name" required minlength="2" maxlength="80" autocomplete="name">
+            <span class="error-message" id="name-error"></span>
           </p>
 
           <p>
             <label for="email">Email address (required)</label><br>
-            <input type="email" id="email" name="email" required autocomplete="email">
+            <input type="email" id="email" aria-describedby="email-error" name="email" required autocomplete="email">
+            <span class="error-message" id="email-error"></span>
           </p>
 
           <p>
             <label for="pickup-date">Preferred pickup date (required)</label><br>
-            <input type="date" id="pickup-date" name="pickup-date" required>
+            <input type="date" id="pickup-date" aria-describedby="pickup-date-error" name="pickup-date" required>
+            <span class="error-message" id="pickup-date-error"></span>
           </p>
 
           <p>
             <label for="request-type">Request type (required)</label><br>
-            <select id="request-type" name="request-type" required>
+            <select id="request-type" aria-describedby="request-type-error" name="request-type" required>
               <option value="">Select a request type</option>
               <option value="pre-order">Pre-order</option>
               <option value="custom-cake">Custom cake or event order</option>
               <option value="general-question">General question</option>
             </select>
+            <span class="error-message" id="request-type-error"></span>
+          </p>
+
+          <p id="basket-helper" class="helper" hidden>
+            <span id="basket-helper-text"></span>
+            <button type="button" id="use-basket">Use my basket</button>
           </p>
 
           <p>
             <label for="item-details">Item details (required)</label><br>
-            <textarea id="item-details" name="item-details" rows="5" cols="50" required minlength="10" maxlength="500" placeholder="Please list items, quantities, sizes, or flavors."></textarea>
+            <textarea id="item-details" aria-describedby="item-details-error" name="item-details" rows="5" cols="50" required minlength="10" maxlength="500" placeholder="Please list items, quantities, sizes, or flavors."></textarea>
+            <span class="error-message" id="item-details-error"></span>
           </p>
 
           <p>
             <label for="allergy-notes">Allergy notes (optional)</label><br>
-            <textarea id="allergy-notes" name="allergy-notes" rows="3" cols="50" maxlength="300" placeholder="Please note any food allergies or dietary needs."></textarea>
+            <textarea id="allergy-notes" aria-describedby="allergy-notes-error" name="allergy-notes" rows="3" cols="50" maxlength="300" placeholder="Please note any food allergies or dietary needs."></textarea>
+            <span class="error-message" id="allergy-notes-error"></span>
           </p>
         </fieldset>
 

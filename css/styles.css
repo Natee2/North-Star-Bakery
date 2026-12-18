@@ -259,3 +259,142 @@ footer p { margin: 0; font-size: 0.9rem; }
   h2 { font-size: 1.75rem; }
   main { padding: 3rem 2rem; }
 }
+
+/* ==========================================================
+   Touchstone 4: interactive features
+   (basket, validation messages, remembered details)
+   ========================================================== */
+
+/* Add-to-basket buttons */
+.add-btn {
+  display: block;
+  margin-top: 0.6rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.95rem;
+}
+
+/* Basket list */
+.basket-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0 0 var(--space);
+  padding: 0;
+  list-style: none;
+}
+
+.basket-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0.75rem;
+  border: 2px solid var(--peach);
+  border-radius: var(--radius);
+}
+
+.basket-item-info { font-weight: 600; }
+
+.basket-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.basket-controls button { min-width: 44px; padding: 0.4rem 0.8rem; }
+
+.qty { min-width: 4.5ch; text-align: center; font-weight: 700; }
+
+.basket-total {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--brown);
+}
+
+.basket-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.button-link {
+  display: inline-block;
+  min-height: 44px;
+  padding: 0.7rem 1.5rem;
+  font-weight: 700;
+  color: var(--charcoal);
+  text-decoration: none;
+  background-color: var(--peach);
+  border: 2px solid var(--brown);
+  border-radius: var(--radius);
+}
+
+.button-link:hover { background-color: var(--brown); color: var(--cream); }
+
+/* Floating basket summary */
+.basket-bar {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 10;
+  padding: 0.75rem 1.25rem;
+  font-weight: 700;
+  color: var(--cream);
+  text-decoration: none;
+  background-color: var(--brown);
+  border: 2px solid var(--peach);
+  border-radius: var(--radius);
+}
+
+.basket-bar:hover { background-color: var(--charcoal); color: var(--cream); }
+
+/* Form feedback (shape and text, not color alone) */
+.error-message {
+  display: block;
+  margin-top: 0.35rem;
+  font-weight: 700;
+  color: var(--brown);
+}
+
+.error-message:not(:empty)::before { content: "Error: "; }
+
+.invalid {
+  border-width: 3px;
+  border-style: dashed;
+  border-color: var(--charcoal);
+}
+
+.form-status {
+  margin-bottom: var(--space);
+  padding: 1rem;
+  font-weight: 600;
+  color: var(--charcoal);
+  border: 3px solid var(--brown);
+  border-left-width: 10px;
+  border-radius: var(--radius);
+}
+
+.helper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  background-color: var(--cream);
+  border: 2px dashed var(--peach);
+  border-radius: var(--radius);
+}
+
+@media (min-width: 768px) {
+  .basket-item {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+/* Keep the hidden attribute working on styled elements */
+[hidden] { display: none !important; }

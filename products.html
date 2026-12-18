@@ -6,6 +6,7 @@
   <meta name="description" content="Browse North Star Bakery's breads, pastries, and cakes, with pricing ranges and pre-order information.">
   <title>Products | North Star Bakery</title>
   <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
 </head>
 <body>
   <header>
@@ -29,9 +30,15 @@
       <img src="images/bakery-bread_c.png" alt="Rustic artisan bread loaves, including dark sourdough and flour-dusted country loaves, in a bakery display case" width="600">
       <p>Our breads are shaped by hand and baked each morning, with a crisp crust and a soft, flavorful interior.</p>
       <ul>
-        <li><strong>Country sourdough:</strong> Tangy, naturally leavened, and ideal for sandwiches and toast.</li>
-        <li><strong>Whole wheat honey loaf:</strong> Soft and lightly sweet, made with locally sourced honey.</li>
-        <li><strong>Baguettes and dinner rolls:</strong> Classic favorites for family tables and gatherings.</li>
+        <li><strong>Country sourdough:</strong> Tangy, naturally leavened, and ideal for sandwiches and toast.
+          <button type="button" class="add-btn" data-id="country-sourdough" aria-label="Add country sourdough to pre-order basket">Add to pre-order</button>
+        </li>
+        <li><strong>Whole wheat honey loaf:</strong> Soft and lightly sweet, made with locally sourced honey.
+          <button type="button" class="add-btn" data-id="honey-wheat" aria-label="Add whole wheat honey loaf to pre-order basket">Add to pre-order</button>
+        </li>
+        <li><strong>Baguettes and dinner rolls:</strong> Classic favorites for family tables and gatherings.
+          <button type="button" class="add-btn" data-id="baguettes-rolls" aria-label="Add baguettes and dinner rolls to pre-order basket">Add to pre-order</button>
+        </li>
       </ul>
       <p><strong>Price range:</strong> $5 to $9 per loaf</p>
     </section>
@@ -40,10 +47,18 @@
       <h2>Pastries</h2>
       <p>Baked early and best enjoyed the same day, our pastries are a favorite with commuters and families alike.</p>
       <ul>
-        <li><strong>Butter croissants:</strong> Layered, flaky, and made with cultured butter.</li>
-        <li><strong>Seasonal fruit danishes:</strong> Filled with fruit from regional farms.</li>
-        <li><strong>Morning buns and scones:</strong> Rotating flavors throughout the week.</li>
-        <li><strong>Cookies:</strong> Chocolate chip, shortbread, and oatmeal, sold individually or by the dozen.</li>
+        <li><strong>Butter croissants:</strong> Layered, flaky, and made with cultured butter.
+          <button type="button" class="add-btn" data-id="croissants" aria-label="Add butter croissants to pre-order basket">Add to pre-order</button>
+        </li>
+        <li><strong>Seasonal fruit danishes:</strong> Filled with fruit from regional farms.
+          <button type="button" class="add-btn" data-id="fruit-danish" aria-label="Add seasonal fruit danishes to pre-order basket">Add to pre-order</button>
+        </li>
+        <li><strong>Morning buns and scones:</strong> Rotating flavors throughout the week.
+          <button type="button" class="add-btn" data-id="buns-scones" aria-label="Add morning buns and scones to pre-order basket">Add to pre-order</button>
+        </li>
+        <li><strong>Cookies:</strong> Chocolate chip, shortbread, and oatmeal, sold individually or by the dozen.
+          <button type="button" class="add-btn" data-id="cookies" aria-label="Add cookies to pre-order basket">Add to pre-order</button>
+        </li>
       </ul>
       <p><strong>Price range:</strong> $3 to $6 each; cookies from $2.50</p>
     </section>
@@ -52,9 +67,15 @@
       <h2>Cakes</h2>
       <p>Custom cakes are made to order for birthdays, weddings, showers, and corporate events. Please allow at least 72 hours for standard orders and two weeks for large events.</p>
       <ul>
-        <li><strong>Celebration cakes:</strong> Vanilla bean, chocolate, lemon, and carrot, in 6-inch to 10-inch sizes.</li>
-        <li><strong>Tiered and specialty cakes:</strong> Designed in consultation with our baking team.</li>
-        <li><strong>Cupcakes and dessert trays:</strong> Available by the dozen for events.</li>
+        <li><strong>Celebration cakes:</strong> Vanilla bean, chocolate, lemon, and carrot, in 6-inch to 10-inch sizes.
+          <button type="button" class="add-btn" data-id="celebration-cake" aria-label="Add celebration cakes to pre-order basket">Add to pre-order</button>
+        </li>
+        <li><strong>Tiered and specialty cakes:</strong> Designed in consultation with our baking team.
+          <button type="button" class="add-btn" data-id="tiered-cake" aria-label="Add tiered and specialty cakes to pre-order basket">Add to pre-order</button>
+        </li>
+        <li><strong>Cupcakes and dessert trays:</strong> Available by the dozen for events.
+          <button type="button" class="add-btn" data-id="cupcakes" aria-label="Add cupcakes and dessert trays to pre-order basket">Add to pre-order</button>
+        </li>
       </ul>
       <p><strong>Price range:</strong> $32 to $140, depending on size and design</p>
     </section>
@@ -66,6 +87,19 @@
         <figcaption>The Signature Loaf: our hand-shaped rustic country loaf, baked fresh every morning.</figcaption>
       </figure>
       <p>Our Signature Loaf is the bread that started it all. It is a long-fermented, hand-shaped round loaf with a deep, flour-dusted crust and a tender, open crumb.</p>
+      <button type="button" class="add-btn" data-id="signature-loaf" aria-label="Add Signature Loaf to pre-order basket">Add to pre-order</button>
+    </section>
+
+    <section class="wide" id="basket" aria-labelledby="basket-heading">
+      <h2 id="basket-heading">My Pre-Order Basket</h2>
+      <p id="basket-status" aria-live="polite">Your basket is empty. Choose &ldquo;Add to pre-order&rdquo; on any item above.</p>
+      <noscript><p>The basket needs JavaScript. You can still list your items on the <a href="contact.html">contact form</a>.</p></noscript>
+      <ul id="basket-list" class="basket-list"></ul>
+      <p id="basket-total" class="basket-total" hidden></p>
+      <p class="basket-actions">
+        <a href="contact.html" class="button-link">Continue to pre-order form</a>
+        <button type="button" id="clear-basket" hidden>Clear basket</button>
+      </p>
     </section>
 
     <section class="wide">
@@ -74,6 +108,8 @@
       <p><a href="contact.html">Submit a pre-order request</a></p>
     </section>
   </main>
+
+  <a href="#basket" class="basket-bar" id="basket-bar" hidden></a>
 
   <footer>
     <nav aria-label="Footer navigation">
